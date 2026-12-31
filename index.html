@@ -1,0 +1,1155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 | Harshitha</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    color: #fff4d6;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 0%, #344574, #1b294d 40%, #0b1228 75%, #050914);
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 45px 18px 70px;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+        radial-gradient(2px 2px at 70% 20%, #e9c66b, transparent),
+        radial-gradient(2px 2px at 40% 80%, #fff, transparent),
+        radial-gradient(2px 2px at 85% 65%, #e9c66b, transparent),
+        radial-gradient(2px 2px at 10% 70%, #fff, transparent);
+    background-size: 250px 250px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .3; }
+    to { opacity: .9; }
+}
+
+.subtitle {
+    color: #e5c77d;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.main-heading {
+    color: #ffe29a;
+    font-size: clamp(34px, 6vw, 62px);
+    text-shadow: 0 0 20px #d5a33e, 0 0 50px #c58c2a;
+    margin-bottom: 20px;
+    animation: headingGlow 3s infinite alternate;
+}
+
+@keyframes headingGlow {
+    from { text-shadow: 0 0 12px #e6bd65; }
+    to { text-shadow: 0 0 20px #ffe4a1, 0 0 50px #d5a33e; }
+}
+
+/* YEAR */
+
+.year {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    font-size: clamp(85px, 17vw, 155px);
+    font-weight: bold;
+    line-height: 1;
+    color: #ffdc7d;
+    text-shadow: 0 0 15px #f9d982, 0 0 35px #dca83f;
+    margin-top: 25px;
+    margin-bottom: 150px;
+}
+
+.six-holder {
+    position: relative;
+    display: inline-block;
+    width: .65em;
+    height: 1.15em;
+    overflow: hidden;
+}
+
+.old-six, .new-seven {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    transition: all 1.8s cubic-bezier(.2,.8,.2,1);
+}
+
+.old-six { top: 0; }
+
+.new-seven {
+    top: 120%;
+    opacity: 0;
+}
+
+.year.change .old-six {
+    top: -130%;
+    opacity: 0;
+    transform: rotate(-35deg);
+}
+
+.year.change .new-seven {
+    top: 0;
+    opacity: 1;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto 35px;
+    perspective: 1000px;
+}
+
+.instruction {
+    color: #f4dda6;
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.envelope {
+    position: relative;
+    width: min(290px, 85vw);
+    height: 185px;
+    margin: auto;
+    background: linear-gradient(135deg, #bd8548, #8d5028, #683819);
+    border: 2px solid #eac16b;
+    border-radius: 6px;
+    box-shadow: 0 15px 40px #0009, 0 0 30px #d9a94b44;
+    cursor: pointer;
+    transition: transform .4s;
+    transform-style: preserve-3d;
+}
+
+.envelope:hover { transform: translateY(-5px); }
+
+.envelope.shake { animation: shake .5s ease; }
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+    75% { transform: rotate(-3deg); }
+}
+
+.letter {
+    position: absolute;
+    z-index: 2;
+    left: 5%;
+    bottom: 0;
+    width: 90%;
+    height: 150px;
+    padding: 20px;
+    background: #fff4d6;
+    color: #593d20;
+    border-radius: 5px;
+    overflow: hidden;
+    transition: transform 1.3s ease, z-index 0s;
+}
+
+.letter h2 {
+    font-size: 23px;
+    color: #a66b20;
+    margin-bottom: 12px;
+}
+
+.letter p { font-size: 15px; line-height: 1.5; }
+
+.envelope.open .letter {
+    z-index: 5;
+    transform: translateY(-65px);
+}
+
+.flap {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    background: linear-gradient(135deg, #f3c16b, #d89a43);
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 1s ease;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(135deg, #b97b3c, #75401f);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+}
+
+.seal {
+    position: absolute;
+    z-index: 6;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe7a0, #b77827);
+    border: 2px solid #f8d98a;
+    color: #57320e;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    box-shadow: 0 0 15px #ffdc72, 0 0 30px #ffdc7255;
+    transition: opacity .5s;
+}
+
+.envelope.open .seal { opacity: 0; }
+
+/* EXPANDING GREETING CARD */
+
+.expanded-card {
+    display: none;
+    position: relative;
+    max-width: 720px;
+    margin: 35px auto 30px;
+    padding: 35px 28px;
+    background: linear-gradient(145deg, #fff7df, #f4dfac);
+    color: #63451f;
+    border: 2px solid #e4bd69;
+    border-radius: 12px;
+    box-shadow: 0 15px 45px #0006, 0 0 35px #e9c36d33;
+    overflow: hidden;
+}
+
+.expanded-card.show {
+    display: block;
+    animation: expandCard 1.4s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes expandCard {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.75);
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        max-height: 700px;
+    }
+}
+
+.card-decoration {
+    color: #b78539;
+    font-size: 25px;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+}
+
+.expanded-card h2 {
+    color: #9d6724;
+    font-size: clamp(26px, 5vw, 38px);
+    margin-bottom: 22px;
+}
+
+.expanded-card .message {
+    font-size: 17px;
+    line-height: 2;
+    min-height: 160px;
+    color: #654824;
+}
+
+.card-divider {
+    width: 90px;
+    height: 2px;
+    background: #c49a4e;
+    margin: 25px auto;
+}
+
+.signature {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: 34px;
+    color: #9b692c;
+    margin-top: 15px;
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.signature.show {
+    animation: signatureWrite 2s ease forwards;
+}
+
+@keyframes signatureWrite {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.signature-caption {
+    color: #98754a;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+/* GIFTS */
+
+.gifts-section {
+    display: none;
+    margin: 55px auto;
+    animation: fadeIn 1.5s ease;
+}
+
+.gifts-section h2 {
+    font-size: clamp(24px, 4vw, 32px);
+    color: #f6d58e;
+    margin-bottom: 12px;
+}
+
+.gifts-section > p {
+    color: #d8c9a5;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.gifts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.gift {
+    width: 130px;
+    height: 135px;
+    border: 1px solid #eacb83;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #594171, #25294c);
+    color: #f9d98b;
+    font-size: 53px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px #0005;
+    transition: transform .4s, box-shadow .4s;
+}
+
+.gift:hover {
+    transform: translateY(-12px) rotate(3deg);
+    box-shadow: 0 0 20px #e6bd65, 0 15px 30px #0005;
+}
+
+.gift.opened { animation: giftPop .6s ease; }
+
+@keyframes giftPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2) rotate(-5deg); }
+    100% { transform: scale(1); }
+}
+
+.gift small {
+    display: block;
+    font-size: 11px;
+    margin-top: 7px;
+    color: #f4dba0;
+    letter-spacing: 1px;
+}
+
+.gift-result {
+    display: none;
+    max-width: 600px;
+    margin: 30px auto 0;
+    padding: 22px;
+    border: 1px solid #d9b66d;
+    border-radius: 13px;
+    color: #ffe6a8;
+    background: #ffffff0c;
+    font-size: 17px;
+    line-height: 1.8;
+    animation: fadeIn .7s ease;
+}
+
+/* BUTTONS */
+
+.action-buttons {
+    display: none;
+    margin: 30px auto;
+}
+
+.action-buttons button {
+    border: 1px solid #e6c779;
+    background: transparent;
+    color: #f6d990;
+    border-radius: 30px;
+    padding: 13px 24px;
+    margin: 8px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.action-buttons button:hover {
+    background: #e6c779;
+    color: #172039;
+    box-shadow: 0 0 20px #e6c77977;
+}
+
+/* BUTTERFLIES */
+
+.butterfly {
+    position: fixed;
+    z-index: 12;
+    left: -70px;
+    top: 50%;
+    pointer-events: none;
+    font-size: 27px;
+    color: #f7d88a;
+    text-shadow: 0 0 12px #ffdc72, 0 0 25px #e9b95c;
+    animation: butterflyFlight 12s linear forwards;
+}
+
+@keyframes butterflyFlight {
+    0% {
+        transform: translate(0, 0) rotate(-15deg) scale(.7);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    25% {
+        transform: translate(25vw, -90px) rotate(15deg) scale(1);
+    }
+    50% {
+        transform: translate(55vw, 60px) rotate(-15deg) scale(.9);
+    }
+    75% {
+        transform: translate(80vw, -100px) rotate(15deg) scale(1.1);
+    }
+    90% { opacity: 1; }
+    100% {
+        transform: translate(115vw, 30px) rotate(-10deg) scale(.7);
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 60px;
+    color: #b9a77f;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* CANVAS */
+
+#magicCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .container { padding: 35px 12px 50px; }
+    .subtitle { letter-spacing: 3px; font-size: 11px; }
+
+    .year {
+        font-size: clamp(80px, 20vw, 115px);
+        margin-top: 25px;
+        margin-bottom: 120px;
+    }
+
+    .expanded-card { padding: 28px 18px; }
+    .expanded-card .message { font-size: 15px; }
+
+    .gift {
+        width: 100px;
+        height: 110px;
+        font-size: 42px;
+    }
+
+    .signature { font-size: 29px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<canvas id="magicCanvas"></canvas>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="bachelor_bgm.mp3" type="audio/mpeg">
+</audio>
+
+<main class="container">
+
+    <p class="subtitle">A NEW CHAPTER BEGINS</p>
+
+    <h1 class="main-heading" id="mainHeading">
+        Goodbye 2026
+    </h1>
+
+    <div class="year" id="year">
+        <span>2</span>
+        <span>0</span>
+        <span>2</span>
+        <span class="six-holder">
+            <span class="old-six">6</span>
+            <span class="new-seven">7</span>
+        </span>
+    </div>
+
+    <!-- ENVELOPE -->
+    <div class="envelope-area">
+
+        <p class="instruction" id="instruction">
+            ✨ A little surprise is waiting for you ✨
+            <br>
+            Click the envelope to begin your New Year experience
+        </p>
+
+        <div class="envelope" id="envelope" onclick="openEnvelope()">
+
+            <div class="letter">
+                <h2>Happy New Year!</h2>
+                <p>A beautiful new beginning awaits...</p>
+            </div>
+
+            <div class="flap"></div>
+            <div class="envelope-front"></div>
+            <div class="seal">H</div>
+
+        </div>
+    </div>
+
+    <!-- GREETING CARD -->
+    <section class="expanded-card" id="expandedCard">
+
+        <div class="card-decoration">✦ ✧ ✦</div>
+
+        <h2>Happy New Year 2027!</h2>
+
+        <div class="card-divider"></div>
+
+        <p class="message" id="typedMessage"></p>
+
+        <div class="card-divider"></div>
+
+        <div class="signature" id="signature">
+            With love, Harshitha ❤️
+        </div>
+
+        <p class="signature-caption">
+            SENDING YOU GOLDEN WISHES
+        </p>
+
+    </section>
+
+    <!-- GIFTS -->
+    <section class="gifts-section" id="giftsSection">
+
+        <h2>Three Little Surprises</h2>
+
+        <p>Open each gift and discover a special wish ✨</p>
+
+        <div class="gifts">
+
+            <button class="gift" id="gift0" onclick="openGift(0)">
+                🎁
+                <small>GIFT ONE</small>
+            </button>
+
+            <button class="gift" id="gift1" onclick="openGift(1)">
+                🎀
+                <small>GIFT TWO</small>
+            </button>
+
+            <button class="gift" id="gift2" onclick="openGift(2)">
+                💝
+                <small>GIFT THREE</small>
+            </button>
+
+        </div>
+
+        <div class="gift-result" id="giftResult"></div>
+
+    </section>
+
+    <div class="action-buttons" id="actionButtons">
+
+        <button onclick="celebrate()">🎆 More Fireworks</button>
+
+        <button onclick="shareCard()">💌 Share Greeting</button>
+
+    </div>
+
+    <footer class="footer">
+        ✨ A new year, a new beginning, endless possibilities ✨
+        <br><br>
+        Created with love by Harshitha ❤️
+        <br>
+        © 2027
+    </footer>
+
+</main>
+
+<script>
+
+/* VARIABLES */
+
+const envelope = document.getElementById("envelope");
+const music = document.getElementById("bgMusic");
+
+let opened = false;
+let typingTimer;
+let fireworksInterval;
+let confettiInterval;
+let butterflyInterval;
+
+const message =
+"May this New Year bring endless happiness, beautiful memories, " +
+"success in every step, peace in your heart and countless reasons to smile. " +
+"May every dream find its way to reality. Leave behind the worries of yesterday " +
+"and welcome 2027 with hope, courage and positivity. May this year open doors " +
+"to wonderful opportunities and fill your life with love, laughter and unforgettable moments. " +
+"Wishing you a magical and beautiful year ahead! ❤️";
+
+
+/* OPEN ENVELOPE */
+
+function openEnvelope() {
+
+    if (opened) return;
+
+    opened = true;
+
+    // Start music after the click
+    music.volume = 0.7;
+
+    music.play().catch(error => {
+        console.log("Music playback issue:", error);
+    });
+
+    // Shake envelope
+    envelope.classList.add("shake");
+
+    setTimeout(() => {
+        envelope.classList.remove("shake");
+        envelope.classList.add("open");
+    }, 500);
+
+    document.getElementById("instruction").style.display = "none";
+
+    // Transition directly from 2026 to 2027 (without a countdown)
+    setTimeout(() => {
+        document.getElementById("year").classList.add("change");
+        document.getElementById("mainHeading").textContent = "Hello 2027";
+        launchHeartFirework();
+        launchHeartFirework();
+    }, 1800);
+
+    // Open greeting card
+    setTimeout(() => {
+        document.getElementById("expandedCard").classList.add("show");
+        typeMessage();
+        startFireworks();
+        startConfetti();
+        startButterflies();
+    }, 4500);
+
+    // Reveal gifts
+    setTimeout(() => {
+        document.getElementById("giftsSection").style.display = "block";
+        document.getElementById("actionButtons").style.display = "block";
+    }, 6500);
+}
+
+
+/* TYPING MESSAGE */
+
+function typeMessage() {
+
+    const target = document.getElementById("typedMessage");
+
+    target.textContent = "";
+
+    let i = 0;
+
+    clearInterval(typingTimer);
+
+    typingTimer = setInterval(() => {
+
+        target.textContent += message.charAt(i);
+
+        i++;
+
+        if (i >= message.length) {
+
+            clearInterval(typingTimer);
+
+            setTimeout(() => {
+                document.getElementById("signature")
+                    .classList.add("show");
+            }, 500);
+
+        }
+
+    }, 35);
+}
+
+
+/* GIFTS */
+
+const giftMessages = [
+
+    "🌟 GIFT ONE: May 2027 bring you success, new opportunities, confidence and the courage to achieve every dream in your heart!",
+
+    "💖 GIFT TWO: May your life be filled with beautiful memories, genuine smiles, peaceful moments and people who make you happy!",
+
+    "✨ GIFT THREE: May every little wish you make under the stars turn into a beautiful reality. Keep believing in yourself!"
+
+];
+
+function openGift(number) {
+
+    const result = document.getElementById("giftResult");
+
+    const gift = document.getElementById("gift" + number);
+
+    gift.classList.remove("opened");
+
+    void gift.offsetWidth;
+
+    gift.classList.add("opened");
+
+    result.style.display = "block";
+
+    result.textContent = giftMessages[number];
+
+    launchHeartFirework();
+}
+
+
+/* SHARE */
+
+function shareCard() {
+
+    const shareData = {
+        title: "Happy New Year 2027",
+        text: "Wishing you happiness, success and beautiful beginnings in 2027! ❤️",
+        url: window.location.href
+    };
+
+    if (navigator.share && window.location.protocol !== "file:") {
+
+        navigator.share(shareData).catch(() => {});
+
+    } else {
+
+        alert("Publish your greeting online to share its website link.");
+
+    }
+}
+
+
+/* CANVAS */
+
+const canvas = document.getElementById("magicCanvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let ambientParticles = [];
+
+let canvasWidth = window.innerWidth;
+let canvasHeight = window.innerHeight;
+
+let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+function resizeCanvas() {
+
+    canvasWidth = window.innerWidth;
+    canvasHeight = window.innerHeight;
+
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = canvasWidth * dpr;
+    canvas.height = canvasHeight * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+
+/* AMBIENT GOLD PARTICLES */
+
+function createAmbientParticles() {
+
+    ambientParticles = [];
+
+    for (let i = 0; i < 65; i++) {
+
+        ambientParticles.push({
+
+            x: Math.random() * canvasWidth,
+            y: Math.random() * canvasHeight,
+
+            radius: Math.random() * 2 + .5,
+
+            speed: Math.random() * .7 + .2,
+
+            opacity: Math.random() * .7 + .2,
+
+            phase: Math.random() * Math.PI * 2
+
+        });
+
+    }
+
+}
+
+createAmbientParticles();
+
+window.addEventListener("resize", createAmbientParticles);
+
+
+/* NORMAL FIREWORKS */
+
+function launchFirework() {
+
+    const x = canvasWidth * (.15 + Math.random() * .7);
+
+    const y = canvasHeight * (.08 + Math.random() * .48);
+
+    const colors = [
+        "#ffd76a",
+        "#ffffff",
+        "#f7a94a",
+        "#f9d5a0",
+        "#ffe9ad"
+    ];
+
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    for (let i = 0; i < 75; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+
+        const speed = Math.random() * 5 + 1;
+
+        particles.push({
+
+            x: x,
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            life: 85,
+            maxLife: 85,
+
+            color: color,
+
+            size: Math.random() * 2.5 + 1
+
+        });
+
+    }
+
+}
+
+
+/* HEART-SHAPED FIREWORKS */
+
+function launchHeartFirework() {
+
+    const x = canvasWidth * (.25 + Math.random() * .5);
+
+    const y = canvasHeight * (.15 + Math.random() * .35);
+
+    const scale = 5 + Math.random() * 2;
+
+    for (let t = 0; t < Math.PI * 2; t += .09) {
+
+        const heartX = 16 * Math.pow(Math.sin(t), 3);
+
+        const heartY =
+            13 * Math.cos(t) -
+            5 * Math.cos(2 * t) -
+            2 * Math.cos(3 * t) -
+            Math.cos(4 * t);
+
+        particles.push({
+
+            x: x,
+            y: y,
+
+            vx: heartX * scale / 15,
+            vy: -heartY * scale / 15,
+
+            life: 110,
+            maxLife: 110,
+
+            color: Math.random() > .5 ? "#ffd76a" : "#ff9eae",
+
+            size: 2.2
+
+        });
+
+    }
+
+}
+
+
+/* DRAW CANVAS */
+
+function animateCanvas() {
+
+    ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+    // Floating golden particles
+
+    ambientParticles.forEach(p => {
+
+        p.y -= p.speed;
+
+        p.phase += .025;
+
+        if (p.y < -5) {
+            p.y = canvasHeight + 5;
+            p.x = Math.random() * canvasWidth;
+        }
+
+        const glow = p.opacity * (
+            .65 + Math.sin(p.phase) * .35
+        );
+
+        ctx.globalAlpha = glow;
+
+        ctx.fillStyle = "#ffdb83";
+
+        ctx.shadowBlur = 12;
+
+        ctx.shadowColor = "#f8d47c";
+
+        ctx.beginPath();
+
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+
+        ctx.fill();
+
+    });
+
+    // Firework particles
+
+    ctx.shadowBlur = 5;
+
+    particles.forEach((p, index) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vy += .035;
+
+        p.vx *= .99;
+
+        p.life--;
+
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+
+        ctx.fillStyle = p.color;
+
+        ctx.shadowColor = p.color;
+
+        ctx.beginPath();
+
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(index, 1);
+        }
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animateCanvas);
+
+}
+
+animateCanvas();
+
+
+/* FIREWORK CONTROLS */
+
+function celebrate() {
+    launchFirework();
+    launchHeartFirework();
+}
+
+function startFireworks() {
+
+    if (fireworksInterval) return;
+
+    launchFirework();
+
+    fireworksInterval = setInterval(() => {
+        launchFirework();
+
+        if (Math.random() > .55) {
+            launchHeartFirework();
+        }
+
+    }, 1400);
+
+}
+
+
+/* BUTTERFLIES */
+
+function createButterfly() {
+
+    const butterfly = document.createElement("div");
+
+    butterfly.className = "butterfly";
+
+    const wings = ["🦋", "🦋", "✧"];
+
+    butterfly.textContent =
+        wings[Math.floor(Math.random() * wings.length)];
+
+    butterfly.style.top =
+        (15 + Math.random() * 65) + "vh";
+
+    butterfly.style.fontSize =
+        (22 + Math.random() * 17) + "px";
+
+    butterfly.style.animationDuration =
+        (10 + Math.random() * 5) + "s";
+
+    document.body.appendChild(butterfly);
+
+    setTimeout(() => {
+        butterfly.remove();
+    }, 16000);
+
+}
+
+function startButterflies() {
+
+    if (butterflyInterval) return;
+
+    createButterfly();
+
+    butterflyInterval = setInterval(() => {
+        createButterfly();
+    }, 1800);
+
+}
+
+
+/* GOLDEN CONFETTI */
+
+function startConfetti() {
+
+    if (confettiInterval) return;
+
+    confettiInterval = setInterval(() => {
+
+        const confetti = document.createElement("div");
+
+        confetti.textContent =
+            Math.random() > .5 ? "✦" : "✧";
+
+        confetti.style.position = "fixed";
+
+        confetti.style.left = Math.random() * 100 + "vw";
+
+        confetti.style.top = "-25px";
+
+        confetti.style.color = "#f6d27b";
+
+        confetti.style.fontSize =
+            Math.random() * 15 + 10 + "px";
+
+        confetti.style.zIndex = "11";
+
+        confetti.style.pointerEvents = "none";
+
+        confetti.style.transition =
+            "transform 5s linear, opacity 5s";
+
+        document.body.appendChild(confetti);
+
+        requestAnimationFrame(() => {
+
+            confetti.style.transform =
+                "translateY(" +
+                (window.innerHeight + 50) +
+                "px) rotate(700deg)";
+
+            confetti.style.opacity = "0";
+
+        });
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 5200);
+
+    }, 220);
+
+}
+
+</script>
+
+</body>
+</html>
